@@ -30,27 +30,27 @@ function App() {
   }, []);
 
   return (
-    <div ref={mainRef} className="relative bg-[#0B0C10]">
+    <div ref={mainRef} className="bg-[#0B0C10]">
       {/* Grain overlay */}
       <div className="grain-overlay" />
-      
+
       {/* Navigation */}
       <Navigation />
-      
+
       {/* Sections */}
-      <main className="relative">
-        <HeroSection className="z-10" />
-        <MarketOpportunitySection className="z-20" />
-        <MarketPricingSection className="z-30" />
-        <RegulatorySection className="z-40" />
-        <PreFlightGatesSection className="z-50" />
-        <ExecutionRoadmapSection className="z-[60]" />
-        <FinancialModelSection className="z-[70]" />
-        <RiskRegisterSection className="z-[80]" />
-        <DecisionFrameworkSection className="z-[90]" />
-        <ScaleSignalsSection className="z-[100]" />
-        <FinalAssessmentSection className="z-[110]" />
-        <ContactSection className="z-[120]" />
+      <main>
+        <HeroSection />
+        <MarketOpportunitySection />
+        <MarketPricingSection />
+        <RegulatorySection />
+        <PreFlightGatesSection />
+        <ExecutionRoadmapSection />
+        <FinancialModelSection />
+        <RiskRegisterSection />
+        <DecisionFrameworkSection />
+        <ScaleSignalsSection />
+        <FinalAssessmentSection />
+        <ContactSection />
       </main>
     </div>
   );

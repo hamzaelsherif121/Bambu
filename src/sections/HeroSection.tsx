@@ -96,68 +96,15 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
     return () => ctx.revert();
   }, []);
 
-  // Scroll-driven exit animation
   useLayoutEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const ctx = gsap.context(() => {
-      const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
-          scrub: 0.6,
-          onLeaveBack: () => {
-            // Reset all elements when scrolling back to top
-            gsap.set([hairlineRef.current, logoRef.current, eyebrowRef.current, 
-              headlineRef.current, subheadlineRef.current, metaRef.current, 
-              ctaRef.current, stampRef.current], { 
-              opacity: 1, x: 0, y: 0, scale: 1 
-            });
-          }
-        },
+    // Cleanup only
+    return () => {
+      ScrollTrigger.getAll().forEach(trigger => {
+        if (trigger.vars.trigger === sectionRef.current) {
+          trigger.kill();
+        }
       });
-
-      // EXIT phase (70% - 100%)
-      scrollTl.fromTo(
-        headlineRef.current,
-        { x: 0, opacity: 1 },
-        { x: '-18vw', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
-
-      scrollTl.fromTo(
-        [eyebrowRef.current, subheadlineRef.current, metaRef.current],
-        { x: 0, opacity: 1 },
-        { x: '-12vw', opacity: 0, ease: 'power2.in' },
-        0.72
-      );
-
-      scrollTl.fromTo(
-        stampRef.current,
-        { x: 0, opacity: 1 },
-        { x: '10vw', opacity: 0, ease: 'power2.in' },
-        0.7
-      );
-
-      scrollTl.fromTo(
-        ctaRef.current,
-        { y: 0, opacity: 1 },
-        { y: '6vh', opacity: 0, ease: 'power2.in' },
-        0.75
-      );
-
-      scrollTl.fromTo(
-        hairlineRef.current,
-        { opacity: 1 },
-        { opacity: 0.3, ease: 'power2.in' },
-        0.8
-      );
-    }, section);
-
-    return () => ctx.revert();
+    };
   }, []);
 
   const headlineWords = 'Bambu Lab A1 Combo — Egypt Market Entry & Import Execution Strategy'.split(' ');
@@ -166,7 +113,7 @@ const HeroSection = ({ className = '' }: HeroSectionProps) => {
     <section
       ref={sectionRef}
       id="overview"
-      className={`section-pinned ${className}`}
+      className={`relative w-full min-h-screen ${className}`}
     >
       {/* Background Image */}
       <div className="absolute inset-0">

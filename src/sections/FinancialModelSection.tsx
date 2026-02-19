@@ -27,9 +27,8 @@ const FinancialModelSection = ({ className = '' }: FinancialModelSectionProps) =
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
+          start: 'top center',
+          end: 'bottom center',
           scrub: 0.6,
         },
       });
@@ -134,7 +133,7 @@ const FinancialModelSection = ({ className = '' }: FinancialModelSectionProps) =
     <section
       ref={sectionRef}
       id="model"
-      className={`section-pinned bg-[#0B0C10] ${className}`}
+      className={`relative w-full min-h-screen bg-[#0B0C10] ${className}`}
     >
       {/* Top divider */}
       <div

@@ -25,9 +25,8 @@ const MarketOpportunitySection = ({ className = '' }: MarketOpportunitySectionPr
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top top',
-          end: '+=130%',
-          pin: true,
+          start: 'top center',
+          end: 'bottom center',
           scrub: 0.6,
         },
       });
@@ -107,7 +106,7 @@ const MarketOpportunitySection = ({ className = '' }: MarketOpportunitySectionPr
     <section
       ref={sectionRef}
       id="market"
-      className={`section-pinned bg-[#0B0C10] ${className}`}
+      className={`relative w-full min-h-screen bg-[#0B0C10] ${className}`}
     >
       {/* Top divider */}
       <div
