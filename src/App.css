@@ -1,0 +1,114 @@
+/* App-specific styles */
+
+/* Ensure smooth scrolling behavior */
+html {
+  scroll-behavior: auto;
+}
+
+/* Pin spacer styling */
+.pin-spacer {
+  background-color: #0B0C10 !important;
+}
+
+/* Ensure sections stack properly */
+.section-pinned {
+  background-color: #0B0C10;
+}
+
+/* Table styling */
+.table-row {
+  transition: background-color 0.2s ease;
+}
+
+.table-row:hover {
+  background-color: rgba(244, 246, 250, 0.04);
+}
+
+/* Risk card hover */
+.risk-card {
+  transition: all 0.2s ease;
+}
+
+.risk-card:hover {
+  transform: translateY(-2px);
+}
+
+/* Gate item hover */
+.gate-item {
+  transition: all 0.2s ease;
+}
+
+.gate-item:hover {
+  border-color: rgba(184, 255, 44, 0.3);
+}
+
+/* Phase block hover */
+.phase-block {
+  transition: all 0.2s ease;
+}
+
+/* Signal item hover */
+.signal-item {
+  transition: all 0.2s ease;
+}
+
+.signal-item:hover {
+  background-color: rgba(184, 255, 44, 0.05);
+}
+
+/* Decision row hover */
+.decision-row {
+  transition: all 0.2s ease;
+}
+
+.decision-row:hover {
+  border-color: rgba(184, 255, 44, 0.2);
+}
+
+/* Cost bar animation */
+.cost-bar {
+  transition: width 0.5s ease;
+}
+
+/* Tab button transitions */
+button {
+  transition: all 0.2s ease;
+}
+
+/* Input focus states */
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 2px rgba(184, 255, 44, 0.1);
+}
+
+/* Image hover effects */
+img {
+  transition: transform 0.3s ease;
+}
+
+/* CTA button hover */
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .section-pinned {
+    overflow-y: auto;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
